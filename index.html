@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unit Converter</title>
+
+    <script>
+        // Change these values to test different conversions
+        var unit_type = "temperature";
+        var unit = 70;
+
+        function convertUnit(type, value) {
+            var result = "";
+            var converted;
+
+            if (type === "temperature") {
+                converted = Math.round((value - 32) * 5 / 9);
+                result = value + " degrees Fahrenheit is " + converted + " degrees Celsius.";
+            }
+            else if (type === "weight") {
+                converted = Math.round(value * 0.453592);
+                result = value + " pounds is " + converted + " kilograms.";
+            }
+            else if (type === "length") {
+                converted = Math.round(value * 0.3048);
+                result = value + " feet is " + converted + " meters.";
+            }
+            else if (type === "area") {
+                converted = Math.round(value * 0.092903);
+                result = value + " square feet is " + converted + " square meters.";
+            }
+            else if (type === "volume") {
+                converted = Math.round(value * 3.78541);
+                result = value + " gallons is " + converted + " liters.";
+            }
+            else {
+                result = "Invalid unit type.";
+            }
+
+            return result;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Simple Unit Converter</h2>
+
+    <p id="output"></p>
+
+    <script>
+        document.getElementById("output").innerHTML = convertUnit(unit_type, unit);
+    </script>
+
+</body>
+</html>
